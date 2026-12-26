@@ -63,5 +63,6 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ env.NODE_AUTH_TOKEN }}
 
-      - name: Push commit + tag
-        run: git push --follow-tags
+      # Also when someone merged since the checkout: the bump goes on top of that (a plain push is refused, and the next release then repeats this version).
+      - name: Push the bump and the tag
+        uses: Livshitz/ts-scaffold/.github/actions/land-release@land-release-v1

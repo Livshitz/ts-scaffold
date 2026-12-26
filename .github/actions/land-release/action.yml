@@ -1,0 +1,19 @@
+name: Land a release
+description: Pushes the release commit (the version bump) and its tag, also when someone merged while the release ran.
+# Our release workflows use this one copy, by the tag land-release-v1: moving that tag changes all of them, so run land.test.sh first.
+# Needs before it: actions/checkout, git user.name + user.email, the bump committed (and tagged). Needs `permissions: contents: write`.
+inputs:
+  folder:
+    description: Folder of the package.json that was bumped
+    default: .
+  branch:
+    description: Branch the bump goes to
+    default: ${{ github.ref_name }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BRANCH: ${{ inputs.branch }}
+        FOLDER: ${{ inputs.folder }}
+      run: bash "$GITHUB_ACTION_PATH/land.sh" "$BRANCH" "$FOLDER"
